@@ -1,0 +1,19 @@
+service,year,airport,pickups,share_pct,peak_hour
+fhvhv,2023,JFK Airport,4397498,1.89,22
+fhvhv,2024,JFK Airport,4330900,1.81,22
+fhvhv,2025,JFK Airport,4068663,1.67,22
+fhvhv,2023,LaGuardia Airport,4375087,1.88,23
+fhvhv,2024,LaGuardia Airport,4738239,1.98,23
+fhvhv,2025,LaGuardia Airport,4922946,2.02,23
+fhvhv,2023,Newark Airport,25,0.0,5
+fhvhv,2024,Newark Airport,17,0.0,5
+fhvhv,2025,Newark Airport,14,0.0,13
+yellow,2023,JFK Airport,1988197,5.25,16
+yellow,2024,JFK Airport,1987378,4.85,16
+yellow,2025,JFK Airport,2060719,4.24,16
+yellow,2023,LaGuardia Airport,1303813,3.44,14
+yellow,2024,LaGuardia Airport,1294157,3.16,14
+yellow,2025,LaGuardia Airport,1290359,2.66,14
+yellow,2023,Newark Airport,5081,0.01,15
+yellow,2024,Newark Airport,5928,0.01,15
+yellow,2025,Newark Airport,6032,0.01,15

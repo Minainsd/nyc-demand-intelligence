@@ -1,0 +1,37 @@
+{
+ "rows": [
+  {
+   "data": "2024-01 (1 month)",
+   "single_node": "164 s",
+   "cluster_3w": "\u2013"
+  },
+  {
+   "data": "2024-01..03",
+   "single_node": "killed (out of memory)",
+   "cluster_3w": "\u2013"
+  },
+  {
+   "data": "2024-01..06",
+   "single_node": "killed (out of memory)",
+   "cluster_3w": "\u2013"
+  },
+  {
+   "data": "2024 full year (280M trips)",
+   "single_node": "killed (out of memory)",
+   "cluster_3w": "397 s"
+  },
+  {
+   "data": "2023-2025 (844M trips)",
+   "single_node": "\u2013",
+   "cluster_3w": "1,179 s"
+  }
+ ],
+ "note": "single node = 1 x n2-standard-4 (4 vCPU, 16 GB); cluster = 1 master + 3 x n2-standard-4. Default Dataproc 2.2 settings.",
+ "three_year_metrics": {
+  "shuffle_gb": 0.92,
+  "disk_spill_gb": 4.08,
+  "peak_executor_heap_gb": 5.47,
+  "executors": 7,
+  "cores": 14
+ }
+}

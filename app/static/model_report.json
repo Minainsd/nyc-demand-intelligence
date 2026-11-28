@@ -1,0 +1,923 @@
+{
+ "rows": {
+  "valid": 1161408,
+  "train": 7713264,
+  "test": 4607760
+ },
+ "fit_sec": {
+  "gbt": 1533.4,
+  "gbt_noweather": 1432.3,
+  "linreg": 17.4
+ },
+ "test_overall": [
+  {
+   "service": "fhvhv",
+   "n": 2303880,
+   "mean_actual": 105.7196698612775,
+   "mae_gbt": 13.218351152925473,
+   "rmse_gbt": 28.30177889478037,
+   "mae_gbt_noweather": 13.15040278815443,
+   "rmse_gbt_noweather": 28.128539897464446,
+   "mae_linreg": 13.58432157211238,
+   "rmse_linreg": 25.120540804721227,
+   "mae_lag_1h": 20.567688421271942,
+   "rmse_lag_1h": 36.38170697183052,
+   "mae_lag_24h": 25.41198716947063,
+   "rmse_lag_24h": 53.978304451986666,
+   "mae_lag_168h": 18.20325103738042,
+   "rmse_lag_168h": 38.53209158453853,
+   "mae_same_hour_mean_4w": 15.577652264874907,
+   "rmse_same_hour_mean_4w": 32.602210501058956
+  },
+  {
+   "service": "yellow",
+   "n": 2303880,
+   "mean_actual": 21.08836180703856,
+   "mae_gbt": 3.946719111685593,
+   "rmse_gbt": 11.513758590711587,
+   "mae_gbt_noweather": 3.942358223567011,
+   "rmse_gbt_noweather": 11.487233579037484,
+   "mae_linreg": 4.245068227746478,
+   "rmse_linreg": 11.729578978676617,
+   "mae_lag_1h": 5.741126707988263,
+   "rmse_lag_1h": 17.28333158331911,
+   "mae_lag_24h": 6.712921679948608,
+   "rmse_lag_24h": 23.499331515959415,
+   "mae_lag_168h": 5.340541608069865,
+   "rmse_lag_168h": 17.395955829328017,
+   "mae_same_hour_mean_4w": 4.69605676076879,
+   "rmse_same_hour_mean_4w": 15.356988896626783
+  }
+ ],
+ "test_by_hour": [
+  {
+   "service": "fhvhv",
+   "hour_of_day": 0,
+   "n": 95995,
+   "mean_actual": 90.7705192978801,
+   "mae_gbt": 15.063924876422018,
+   "rmse_gbt": 39.51204387613448,
+   "mae_gbt_noweather": 14.972967467000863,
+   "rmse_gbt_noweather": 39.22738341602084,
+   "mae_lag_1h": 30.199187457680086,
+   "rmse_lag_1h": 52.80706628173749
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 1,
+   "n": 95995,
+   "mean_actual": 63.40280222928278,
+   "mae_gbt": 11.919237017334625,
+   "rmse_gbt": 33.433354974574215,
+   "mae_gbt_noweather": 11.814179120015908,
+   "rmse_gbt_noweather": 33.349605923801036,
+   "mae_lag_1h": 29.43847075368509,
+   "rmse_lag_1h": 57.76458507529763
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 10,
+   "n": 95995,
+   "mean_actual": 111.35622688681703,
+   "mae_gbt": 12.569851707381172,
+   "rmse_gbt": 23.393077883707484,
+   "mae_gbt_noweather": 12.500804701601435,
+   "rmse_gbt_noweather": 23.36731846212186,
+   "mae_lag_1h": 24.166675347674357,
+   "rmse_lag_1h": 37.10183266053234
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 11,
+   "n": 95995,
+   "mean_actual": 109.06543049117141,
+   "mae_gbt": 11.53343453323933,
+   "rmse_gbt": 19.262136616350602,
+   "mae_gbt_noweather": 11.452821765552963,
+   "rmse_gbt_noweather": 19.201298581437506,
+   "mae_lag_1h": 15.147757695713318,
+   "rmse_lag_1h": 25.172649946487606
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 12,
+   "n": 95995,
+   "mean_actual": 111.1861555289338,
+   "mae_gbt": 11.489404263021529,
+   "rmse_gbt": 20.03656740315702,
+   "mae_gbt_noweather": 11.530909520808464,
+   "rmse_gbt_noweather": 20.143779804912402,
+   "mae_lag_1h": 12.809927600395854,
+   "rmse_lag_1h": 20.625131307715176
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 13,
+   "n": 95995,
+   "mean_actual": 115.06213865305484,
+   "mae_gbt": 11.59767785356218,
+   "rmse_gbt": 20.043182185269156,
+   "mae_gbt_noweather": 11.601240160969112,
+   "rmse_gbt_noweather": 20.086633687739486,
+   "mae_lag_1h": 13.179092661076098,
+   "rmse_lag_1h": 20.483630378804794
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 14,
+   "n": 95995,
+   "mean_actual": 124.09678629095265,
+   "mae_gbt": 13.472671437613828,
+   "rmse_gbt": 26.485272466040325,
+   "mae_gbt_noweather": 13.468521822865402,
+   "rmse_gbt_noweather": 26.520015939150127,
+   "mae_lag_1h": 16.120412521485495,
+   "rmse_lag_1h": 26.756431573617483
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 15,
+   "n": 95995,
+   "mean_actual": 127.07137871764155,
+   "mae_gbt": 13.541554943290206,
+   "rmse_gbt": 26.988277795630246,
+   "mae_gbt_noweather": 13.544401599040599,
+   "rmse_gbt_noweather": 26.946193798238752,
+   "mae_lag_1h": 14.52819417678004,
+   "rmse_lag_1h": 24.789280811433006
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 16,
+   "n": 95995,
+   "mean_actual": 131.34326787853533,
+   "mae_gbt": 14.216335691374251,
+   "rmse_gbt": 28.17125304064992,
+   "mae_gbt_noweather": 14.1060291410248,
+   "rmse_gbt_noweather": 27.903760909668154,
+   "mae_lag_1h": 15.229668211886036,
+   "rmse_lag_1h": 24.887821029692837
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 17,
+   "n": 95995,
+   "mean_actual": 143.92439189541122,
+   "mae_gbt": 15.68392268526935,
+   "rmse_gbt": 29.915996252270453,
+   "mae_gbt_noweather": 15.523246289654779,
+   "rmse_gbt_noweather": 29.435008648815533,
+   "mae_lag_1h": 20.30306786811813,
+   "rmse_lag_1h": 33.503091786088085
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 18,
+   "n": 95995,
+   "mean_actual": 148.7636335225793,
+   "mae_gbt": 16.88638456492077,
+   "rmse_gbt": 32.327856881020196,
+   "mae_gbt_noweather": 16.9146273659819,
+   "rmse_gbt_noweather": 32.21516479220274,
+   "mae_lag_1h": 19.507755612271474,
+   "rmse_lag_1h": 31.69145993388895
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 19,
+   "n": 95995,
+   "mean_actual": 144.04786707641023,
+   "mae_gbt": 17.367741139109057,
+   "rmse_gbt": 34.536341648601464,
+   "mae_gbt_noweather": 17.370279950052275,
+   "rmse_gbt_noweather": 34.528987154699834,
+   "mae_lag_1h": 19.40332308974426,
+   "rmse_lag_1h": 32.11062996741119
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 2,
+   "n": 95995,
+   "mean_actual": 45.496380019792696,
+   "mae_gbt": 9.03163197301248,
+   "rmse_gbt": 25.10639003748765,
+   "mae_gbt_noweather": 8.937950259657391,
+   "rmse_gbt_noweather": 24.980809808678288,
+   "mae_lag_1h": 19.347080577113392,
+   "rmse_lag_1h": 40.78500849022578
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 20,
+   "n": 95995,
+   "mean_actual": 136.99417678004062,
+   "mae_gbt": 17.796734589524082,
+   "rmse_gbt": 37.50999064263807,
+   "mae_gbt_noweather": 17.773749640990115,
+   "rmse_gbt_noweather": 37.34748457495979,
+   "mae_lag_1h": 20.387134746601387,
+   "rmse_lag_1h": 34.78091603772015
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 21,
+   "n": 95995,
+   "mean_actual": 134.12138132194386,
+   "mae_gbt": 18.161477800588553,
+   "rmse_gbt": 39.76192672720268,
+   "mae_gbt_noweather": 18.128011476972823,
+   "rmse_gbt_noweather": 39.56320001419742,
+   "mae_lag_1h": 18.639720818792647,
+   "rmse_lag_1h": 32.6331082834183
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 22,
+   "n": 95995,
+   "mean_actual": 132.04348143132455,
+   "mae_gbt": 18.61483572439537,
+   "rmse_gbt": 41.45057250892414,
+   "mae_gbt_noweather": 18.61612861385983,
+   "rmse_gbt_noweather": 41.34862076515653,
+   "mae_lag_1h": 20.182655346632636,
+   "rmse_lag_1h": 38.355835856859485
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 23,
+   "n": 95995,
+   "mean_actual": 117.1833845512787,
+   "mae_gbt": 18.197769756785206,
+   "rmse_gbt": 42.22216497311941,
+   "mae_gbt_noweather": 17.826068732771635,
+   "rmse_gbt_noweather": 41.23000193852502,
+   "mae_lag_1h": 24.527787905620084,
+   "rmse_lag_1h": 45.41413340231158
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 3,
+   "n": 95995,
+   "mean_actual": 36.87798322829314,
+   "mae_gbt": 7.341630518024184,
+   "rmse_gbt": 18.76981542226615,
+   "mae_gbt_noweather": 7.197910423157425,
+   "rmse_gbt_noweather": 18.650604730674896,
+   "mae_lag_1h": 13.003187666024273,
+   "rmse_lag_1h": 31.628417928624618
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 4,
+   "n": 95995,
+   "mean_actual": 38.99168706703474,
+   "mae_gbt": 6.907680411977348,
+   "rmse_gbt": 14.866538567825755,
+   "mae_gbt_noweather": 6.789807335862848,
+   "rmse_gbt_noweather": 14.497495794103438,
+   "mae_lag_1h": 13.56042502213657,
+   "rmse_lag_1h": 28.99766537351642
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 5,
+   "n": 95995,
+   "mean_actual": 46.31956872753789,
+   "mae_gbt": 6.90912296430418,
+   "rmse_gbt": 12.310138797124194,
+   "mae_gbt_noweather": 6.891885880310377,
+   "rmse_gbt_noweather": 12.218468432725977,
+   "mae_lag_1h": 16.78995781030262,
+   "rmse_lag_1h": 29.2221066534657
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 6,
+   "n": 95995,
+   "mean_actual": 71.34266368040002,
+   "mae_gbt": 8.65127594874474,
+   "rmse_gbt": 13.59780959136577,
+   "mae_gbt_noweather": 8.598463657981572,
+   "rmse_gbt_noweather": 13.544384228363306,
+   "mae_lag_1h": 27.09214021563623,
+   "rmse_lag_1h": 38.83546555755627
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 7,
+   "n": 95995,
+   "mean_actual": 106.1996458148862,
+   "mae_gbt": 12.892507093393096,
+   "rmse_gbt": 20.448624518665035,
+   "mae_gbt_noweather": 12.714887674331045,
+   "rmse_gbt_noweather": 20.14934138689445,
+   "mae_lag_1h": 36.10690140111464,
+   "rmse_lag_1h": 52.330477336575754
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 8,
+   "n": 95995,
+   "mean_actual": 130.14516381061514,
+   "mae_gbt": 14.066760311801849,
+   "rmse_gbt": 22.801573017833338,
+   "mae_gbt_noweather": 14.01469055702607,
+   "rmse_gbt_noweather": 22.679949242270737,
+   "mae_lag_1h": 27.058992655867492,
+   "rmse_lag_1h": 40.2185215478331
+  },
+  {
+   "service": "fhvhv",
+   "hour_of_day": 9,
+   "n": 95995,
+   "mean_actual": 121.46596176884212,
+   "mae_gbt": 13.326859865122808,
+   "rmse_gbt": 22.361441876461583,
+   "mae_gbt_noweather": 13.3200837582201,
+   "rmse_gbt_noweather": 22.467857083026725,
+   "mae_lag_1h": 26.895004948174385,
+   "rmse_lag_1h": 40.59353771134119
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 0,
+   "n": 95995,
+   "mean_actual": 16.00300015625814,
+   "mae_gbt": 4.154998643418485,
+   "rmse_gbt": 14.033555820916453,
+   "mae_gbt_noweather": 4.13410843283073,
+   "rmse_gbt_noweather": 13.957453017003234,
+   "mae_lag_1h": 8.572311057867598,
+   "rmse_lag_1h": 25.664280112876195
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 1,
+   "n": 95995,
+   "mean_actual": 10.536340434397625,
+   "mae_gbt": 3.044625446749549,
+   "rmse_gbt": 12.236484084971059,
+   "mae_gbt_noweather": 3.0286830200135526,
+   "rmse_gbt_noweather": 12.245449228276916,
+   "mae_lag_1h": 6.52496484191885,
+   "rmse_lag_1h": 19.97907233641021
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 10,
+   "n": 95995,
+   "mean_actual": 21.64101255273712,
+   "mae_gbt": 3.4829573362025883,
+   "rmse_gbt": 8.2821700610882,
+   "mae_gbt_noweather": 3.488605267031181,
+   "rmse_gbt_noweather": 8.297148139718406,
+   "mae_lag_1h": 5.140194801812594,
+   "rmse_lag_1h": 12.550212705366604
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 11,
+   "n": 95995,
+   "mean_actual": 23.210823480389603,
+   "mae_gbt": 3.5346786049707632,
+   "rmse_gbt": 8.401845736465699,
+   "mae_gbt_noweather": 3.539523697813721,
+   "rmse_gbt_noweather": 8.405333393829693,
+   "mae_lag_1h": 4.557070680764623,
+   "rmse_lag_1h": 11.571811806309764
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 12,
+   "n": 95995,
+   "mean_actual": 25.29332777748841,
+   "mae_gbt": 3.6699385578337718,
+   "rmse_gbt": 8.740760585985152,
+   "mae_gbt_noweather": 3.6846966085619237,
+   "rmse_gbt_noweather": 8.795317485011989,
+   "mae_lag_1h": 4.4610031772488155,
+   "rmse_lag_1h": 11.177104871849354
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 13,
+   "n": 95995,
+   "mean_actual": 26.52229803635606,
+   "mae_gbt": 3.8991700473451565,
+   "rmse_gbt": 9.438269623962716,
+   "mae_gbt_noweather": 3.8987416470543423,
+   "rmse_gbt_noweather": 9.393252541174814,
+   "mae_lag_1h": 4.407344132506902,
+   "rmse_lag_1h": 10.956532121287198
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 14,
+   "n": 95995,
+   "mean_actual": 28.459263503307465,
+   "mae_gbt": 4.277432728790313,
+   "rmse_gbt": 10.887389489338648,
+   "mae_gbt_noweather": 4.274403158407292,
+   "rmse_gbt_noweather": 10.854703248469681,
+   "mae_lag_1h": 5.098734309078598,
+   "rmse_lag_1h": 14.13002612944037
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 15,
+   "n": 95995,
+   "mean_actual": 29.638502005312777,
+   "mae_gbt": 4.401845633506208,
+   "rmse_gbt": 11.260453396730785,
+   "mae_gbt_noweather": 4.3886096630794,
+   "rmse_gbt_noweather": 11.165085133034891,
+   "mae_lag_1h": 4.8399291629772385,
+   "rmse_lag_1h": 12.661022251473822
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 16,
+   "n": 95995,
+   "mean_actual": 30.482775144538778,
+   "mae_gbt": 4.608419671660069,
+   "rmse_gbt": 12.206407513631799,
+   "mae_gbt_noweather": 4.584121332821483,
+   "rmse_gbt_noweather": 12.078588499163349,
+   "mae_lag_1h": 5.176102922027189,
+   "rmse_lag_1h": 14.087226871725512
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 17,
+   "n": 95995,
+   "mean_actual": 34.19116620657326,
+   "mae_gbt": 5.428013470976737,
+   "rmse_gbt": 14.70064521727711,
+   "mae_gbt_noweather": 5.448969561779573,
+   "rmse_gbt_noweather": 14.8638524850091,
+   "mae_lag_1h": 6.7906557633210065,
+   "rmse_lag_1h": 18.646956170532267
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 18,
+   "n": 95995,
+   "mean_actual": 36.09126517006094,
+   "mae_gbt": 5.629681060698635,
+   "rmse_gbt": 15.438831397114358,
+   "mae_gbt_noweather": 5.651360658711005,
+   "rmse_gbt_noweather": 15.532827559530636,
+   "mae_lag_1h": 6.024792957966561,
+   "rmse_lag_1h": 15.492786000026154
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 19,
+   "n": 95995,
+   "mean_actual": 31.922131361008386,
+   "mae_gbt": 5.472857005426177,
+   "rmse_gbt": 14.945278100995052,
+   "mae_gbt_noweather": 5.521151420308261,
+   "rmse_gbt_noweather": 15.08464026545826,
+   "mae_lag_1h": 7.50932861086515,
+   "rmse_lag_1h": 20.96705056105048
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 2,
+   "n": 95995,
+   "mean_actual": 6.941319860409396,
+   "mae_gbt": 2.1888934195797636,
+   "rmse_gbt": 9.408547027548245,
+   "mae_gbt_noweather": 2.1523740687760444,
+   "rmse_gbt_noweather": 9.196925514965116,
+   "mae_lag_1h": 4.179592687119121,
+   "rmse_lag_1h": 16.174954967042197
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 20,
+   "n": 95995,
+   "mean_actual": 29.370060940673994,
+   "mae_gbt": 5.407000420823177,
+   "rmse_gbt": 15.863998458151718,
+   "mae_gbt_noweather": 5.436506497793277,
+   "rmse_gbt_noweather": 15.870173984692782,
+   "mae_lag_1h": 6.508213969477577,
+   "rmse_lag_1h": 17.7891769161748
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 21,
+   "n": 95995,
+   "mean_actual": 30.151018282202198,
+   "mae_gbt": 5.770245902718322,
+   "rmse_gbt": 17.258872671123452,
+   "mae_gbt_noweather": 5.7515368907989615,
+   "rmse_gbt_noweather": 17.076589808756133,
+   "mae_lag_1h": 6.696723787697276,
+   "rmse_lag_1h": 20.11717174429673
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 22,
+   "n": 95995,
+   "mean_actual": 28.375394551799573,
+   "mae_gbt": 5.89093779358167,
+   "rmse_gbt": 16.337578311512942,
+   "mae_gbt_noweather": 5.875678392140913,
+   "rmse_gbt_noweather": 16.29524246728601,
+   "mae_lag_1h": 7.751018282202198,
+   "rmse_lag_1h": 23.06811464842741
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 23,
+   "n": 95995,
+   "mean_actual": 22.392437106099276,
+   "mae_gbt": 5.570631345649211,
+   "rmse_gbt": 15.826519113873216,
+   "mae_gbt_noweather": 5.497067070223901,
+   "rmse_gbt_noweather": 15.682145702017564,
+   "mae_lag_1h": 10.17075889369238,
+   "rmse_lag_1h": 31.109181205369318
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 3,
+   "n": 95995,
+   "mean_actual": 4.746090942236575,
+   "mae_gbt": 1.681851211067527,
+   "rmse_gbt": 5.688026289160966,
+   "mae_gbt_noweather": 1.6425531909850908,
+   "rmse_gbt_noweather": 5.519533911893732,
+   "mae_lag_1h": 3.077441533413199,
+   "rmse_lag_1h": 14.696001037070852
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 4,
+   "n": 95995,
+   "mean_actual": 3.7451846450335955,
+   "mae_gbt": 1.6152289620283087,
+   "rmse_gbt": 4.27091937324241,
+   "mae_gbt_noweather": 1.6140984125432012,
+   "rmse_gbt_noweather": 4.32353134574022,
+   "mae_lag_1h": 2.687389968227512,
+   "rmse_lag_1h": 12.341807168210858
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 5,
+   "n": 95995,
+   "mean_actual": 4.000250013021511,
+   "mae_gbt": 1.6980518699224776,
+   "rmse_gbt": 3.7925575344187976,
+   "mae_gbt_noweather": 1.698062527520386,
+   "rmse_gbt_noweather": 3.746244416903927,
+   "mae_lag_1h": 3.3155581019844784,
+   "rmse_lag_1h": 10.341876729704868
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 6,
+   "n": 95995,
+   "mean_actual": 7.876722745976353,
+   "mae_gbt": 2.2971668236166654,
+   "rmse_gbt": 4.643620605462046,
+   "mae_gbt_noweather": 2.298191973229013,
+   "rmse_gbt_noweather": 4.623942746678458,
+   "mae_lag_1h": 4.633199645814886,
+   "rmse_lag_1h": 11.614541212705944
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 7,
+   "n": 95995,
+   "mean_actual": 14.355195583103287,
+   "mae_gbt": 3.5652012622123275,
+   "rmse_gbt": 8.360034447682757,
+   "mae_gbt_noweather": 3.554462632360023,
+   "rmse_gbt_noweather": 8.277273627853319,
+   "mae_lag_1h": 7.434418459294755,
+   "rmse_lag_1h": 21.05831542587029
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 8,
+   "n": 95995,
+   "mean_actual": 19.412834001770925,
+   "mae_gbt": 3.8261963894334983,
+   "rmse_gbt": 8.603194642667876,
+   "mae_gbt_noweather": 3.8267239208460486,
+   "rmse_gbt_noweather": 8.567786044981064,
+   "mae_lag_1h": 6.809833845512787,
+   "rmse_lag_1h": 16.99084540401393
+  },
+  {
+   "service": "yellow",
+   "hour_of_day": 9,
+   "n": 95995,
+   "mean_actual": 20.762268868170217,
+   "mae_gbt": 3.605235072238241,
+   "rmse_gbt": 8.49737063089535,
+   "mae_gbt_noweather": 3.6263673199750346,
+   "rmse_gbt_noweather": 8.542424297872012,
+   "mae_lag_1h": 5.4204593989270276,
+   "rmse_lag_1h": 12.812775946677736
+  }
+ ],
+ "test_holiday": [
+  {
+   "service": "fhvhv",
+   "is_holiday": false,
+   "n": 2234448,
+   "mean_actual": 106.08921129513867,
+   "mae_gbt": 13.112110919558555,
+   "rmse_gbt": 28.08377684584321,
+   "mae_gbt_noweather": 13.04788341978647,
+   "rmse_gbt_noweather": 27.897082689802225,
+   "mae_lag_1h": 20.676416278203835,
+   "rmse_lag_1h": 36.52869979480112,
+   "mae_lag_168h": 17.746126112579034,
+   "rmse_lag_168h": 37.34825447134459
+  },
+  {
+   "service": "fhvhv",
+   "is_holiday": true,
+   "n": 69432,
+   "mean_actual": 93.82715462610899,
+   "mae_gbt": 16.637355026735705,
+   "rmse_gbt": 34.591544658010754,
+   "mae_gbt_noweather": 16.449662461083065,
+   "rmse_gbt_noweather": 34.76396961536887,
+   "mae_lag_1h": 17.068628298191037,
+   "rmse_lag_1h": 31.284599926061098,
+   "mae_lag_168h": 32.914362253715865,
+   "rmse_lag_168h": 66.14842279298705
+  },
+  {
+   "service": "yellow",
+   "is_holiday": false,
+   "n": 2234448,
+   "mean_actual": 21.247591798958847,
+   "mae_gbt": 3.9277122128875783,
+   "rmse_gbt": 11.48778688936953,
+   "mae_gbt_noweather": 3.9236761484479903,
+   "rmse_gbt_noweather": 11.463584508487257,
+   "mae_lag_1h": 5.774402895032688,
+   "rmse_lag_1h": 17.387863795445917,
+   "mae_lag_168h": 5.221999348384926,
+   "rmse_lag_168h": 16.811256020927384
+  },
+  {
+   "service": "yellow",
+   "is_holiday": true,
+   "n": 69432,
+   "mean_actual": 15.964051157967507,
+   "mae_gbt": 4.55839567300375,
+   "rmse_gbt": 12.320377824716289,
+   "mae_gbt_noweather": 4.543581368306252,
+   "rmse_gbt_noweather": 12.223899396472401,
+   "mae_lag_1h": 4.670238506740408,
+   "rmse_lag_1h": 13.49364216382994,
+   "mae_lag_168h": 9.155447056112456,
+   "rmse_lag_168h": 30.76176559450173
+  }
+ ],
+ "test_rain": [
+  {
+   "service": "fhvhv",
+   "is_rain": false,
+   "n": 2167383,
+   "mean_actual": 105.03277454884531,
+   "mae_gbt": 13.05564119190873,
+   "rmse_gbt": 28.01043776473181,
+   "mae_gbt_noweather": 12.97824163660735,
+   "rmse_gbt_noweather": 27.7904271546453,
+   "mae_lag_1h": 20.38006757458188,
+   "rmse_lag_1h": 36.1017999006536
+  },
+  {
+   "service": "fhvhv",
+   "is_rain": true,
+   "n": 136497,
+   "mean_actual": 116.62661450434808,
+   "mae_gbt": 15.801959609071037,
+   "rmse_gbt": 32.58061138720194,
+   "mae_gbt_noweather": 15.884083038440604,
+   "rmse_gbt_noweather": 33.03680285510946,
+   "mae_lag_1h": 23.54684718345458,
+   "rmse_lag_1h": 40.56826538599286
+  },
+  {
+   "service": "yellow",
+   "is_rain": false,
+   "n": 2167383,
+   "mean_actual": 20.906461386843027,
+   "mae_gbt": 3.8953406178559296,
+   "rmse_gbt": 11.373154574609913,
+   "mae_gbt_noweather": 3.8900119837707585,
+   "rmse_gbt_noweather": 11.330157075445202,
+   "mae_lag_1h": 5.681982833675451,
+   "rmse_lag_1h": 17.1416827406173
+  },
+  {
+   "service": "yellow",
+   "is_rain": true,
+   "n": 136497,
+   "mean_actual": 23.976688132339905,
+   "mae_gbt": 4.762538317177249,
+   "rmse_gbt": 13.552264906854292,
+   "mae_gbt_noweather": 4.773543892469951,
+   "rmse_gbt_noweather": 13.742877761922873,
+   "mae_lag_1h": 6.6802493827703175,
+   "rmse_lag_1h": 19.394376743567
+  }
+ ],
+ "hotspots": [
+  {
+   "service": "yellow",
+   "actual": 64974,
+   "predicted": 13510,
+   "both": 7170,
+   "precision": 0.5307179866765359,
+   "recall": 0.11035183304090868
+  },
+  {
+   "service": "fhvhv",
+   "actual": 171057,
+   "predicted": 64148,
+   "both": 31536,
+   "precision": 0.49161314460310535,
+   "recall": 0.18435959943176836
+  }
+ ],
+ "feature_importance": {
+  "gbt": [
+   {
+    "feature": "same_hour_mean_4w",
+    "importance": 0.8039
+   },
+   {
+    "feature": "lag_1h",
+    "importance": 0.0416
+   },
+   {
+    "feature": "hour_of_day",
+    "importance": 0.032
+   },
+   {
+    "feature": "lag_2h",
+    "importance": 0.0226
+   },
+   {
+    "feature": "zone_hour_te",
+    "importance": 0.0153
+   },
+   {
+    "feature": "lag_24h",
+    "importance": 0.014
+   },
+   {
+    "feature": "dow",
+    "importance": 0.0127
+   },
+   {
+    "feature": "roll_mean_24h",
+    "importance": 0.0114
+   },
+   {
+    "feature": "zone_te",
+    "importance": 0.0108
+   },
+   {
+    "feature": "is_weekend_i",
+    "importance": 0.01
+   },
+   {
+    "feature": "lag_168h",
+    "importance": 0.0066
+   },
+   {
+    "feature": "is_holiday_i",
+    "importance": 0.0048
+   },
+   {
+    "feature": "month",
+    "importance": 0.0047
+   },
+   {
+    "feature": "temp_c",
+    "importance": 0.0032
+   },
+   {
+    "feature": "precip_mm",
+    "importance": 0.0031
+   },
+   {
+    "feature": "service_i",
+    "importance": 0.0011
+   },
+   {
+    "feature": "wind_kmh",
+    "importance": 0.0008
+   },
+   {
+    "feature": "is_day_before_holiday_i",
+    "importance": 0.0006
+   },
+   {
+    "feature": "is_day_after_holiday_i",
+    "importance": 0.0004
+   },
+   {
+    "feature": "snow_cm",
+    "importance": 0.0002
+   },
+   {
+    "feature": "after_congestion_pricing_i",
+    "importance": 0.0
+   },
+   {
+    "feature": "is_rain_i",
+    "importance": 0.0
+   }
+  ],
+  "gbt_noweather": [
+   {
+    "feature": "same_hour_mean_4w",
+    "importance": 0.8056
+   },
+   {
+    "feature": "lag_1h",
+    "importance": 0.0411
+   },
+   {
+    "feature": "hour_of_day",
+    "importance": 0.035
+   },
+   {
+    "feature": "lag_2h",
+    "importance": 0.023
+   },
+   {
+    "feature": "zone_hour_te",
+    "importance": 0.0159
+   },
+   {
+    "feature": "lag_24h",
+    "importance": 0.0138
+   },
+   {
+    "feature": "dow",
+    "importance": 0.0127
+   },
+   {
+    "feature": "roll_mean_24h",
+    "importance": 0.0119
+   },
+   {
+    "feature": "zone_te",
+    "importance": 0.0119
+   },
+   {
+    "feature": "is_weekend_i",
+    "importance": 0.0099
+   },
+   {
+    "feature": "lag_168h",
+    "importance": 0.0064
+   },
+   {
+    "feature": "month",
+    "importance": 0.0058
+   },
+   {
+    "feature": "is_holiday_i",
+    "importance": 0.0046
+   },
+   {
+    "feature": "service_i",
+    "importance": 0.0012
+   },
+   {
+    "feature": "is_day_before_holiday_i",
+    "importance": 0.001
+   },
+   {
+    "feature": "is_day_after_holiday_i",
+    "importance": 0.0004
+   },
+   {
+    "feature": "after_congestion_pricing_i",
+    "importance": 0.0
+   }
+  ]
+ },
+ "split": {
+  "train_end": "2024-10-01 00:00:00",
+  "valid_end": "2025-01-01 00:00:00",
+  "test_end": "2026-01-01 00:00:00"
+ }
+}

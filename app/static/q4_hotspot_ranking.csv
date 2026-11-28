@@ -1,0 +1,21 @@
+service,borough,zone_name,hotspot_hours,caught_by_model,recall_pct,avg_x_normal
+fhvhv,Queens,Corona,1314,175,13.3,1.87
+yellow,Manhattan,Central Harlem North,911,37,4.1,2.26
+fhvhv,Queens,Elmhurst,885,306,34.6,1.36
+yellow,Manhattan,East Harlem North,883,53,6.0,1.94
+yellow,Queens,Astoria,877,46,5.2,2.88
+yellow,Manhattan,Clinton West,861,95,11.0,2.09
+yellow,Manhattan,Alphabet City,853,35,4.1,2.49
+fhvhv,Brooklyn,East New York,846,398,47.0,1.29
+fhvhv,Queens,Long Island City/Hunters Point,842,281,33.4,1.43
+fhvhv,Brooklyn,Bushwick South,842,306,36.3,1.4
+fhvhv,Queens,Sunnyside,839,231,27.5,1.36
+yellow,Manhattan,Central Harlem,834,63,7.6,2.05
+yellow,Manhattan,Lower East Side,831,95,11.4,2.04
+fhvhv,Brooklyn,East Williamsburg,831,214,25.8,1.61
+fhvhv,Queens,Ridgewood,823,226,27.5,1.43
+fhvhv,Brooklyn,Sunset Park West,822,201,24.5,1.57
+fhvhv,Queens,North Corona,819,151,18.4,1.51
+fhvhv,Queens,Jamaica,819,242,29.5,1.3
+fhvhv,Brooklyn,Flatbush/Ditmas Park,819,283,34.6,1.37
+yellow,Manhattan,East Village,819,207,25.3,1.75

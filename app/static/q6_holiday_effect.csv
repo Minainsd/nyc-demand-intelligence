@@ -1,0 +1,23 @@
+service,holiday_name,n_days,vs_normal_pct
+fhvhv,Christmas Day,3,-27.2
+fhvhv,Independence Day,3,-15.6
+fhvhv,Thanksgiving,3,-11.2
+fhvhv,Memorial Day,3,-9.0
+fhvhv,Presidents' Day,3,-4.4
+fhvhv,Juneteenth,3,-3.8
+fhvhv,Labor Day,3,-3.2
+fhvhv,Columbus Day,3,-2.7
+fhvhv,New Year's Day,4,-0.6
+fhvhv,Veterans Day,4,0.4
+fhvhv,Martin Luther King Jr. Day,3,0.5
+yellow,Christmas Day,3,-57.7
+yellow,Thanksgiving,3,-47.0
+yellow,Independence Day,3,-43.2
+yellow,Memorial Day,3,-28.1
+yellow,New Year's Day,4,-19.7
+yellow,Labor Day,3,-16.4
+yellow,Presidents' Day,3,-13.0
+yellow,Columbus Day,3,-8.3
+yellow,Juneteenth,3,-8.2
+yellow,Martin Luther King Jr. Day,3,-6.1
+yellow,Veterans Day,4,1.3

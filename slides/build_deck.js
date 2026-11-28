@@ -146,7 +146,7 @@ status.forEach(([done, head, sub], i) => {
 pres.addSection({ title: "1 · Data model" });
 s = content("1 · Data model", 1, "Data model: four layers, one grain per table");
 const layers = [
-  ["RAW · GCS", "TLC monthly Parquet", ["24 files (12 yellow + 12 HVFHV)", gb(D.sizes.raw), "byte-for-byte copies, never modified"], false],
+  ["RAW · GCS", "TLC monthly Parquet", ["24 files (12 yellow + 12 HVFHV)", gb(D.sizes.raw), "sizes match the TLC source; never modified"], false],
   ["SILVER · Parquet", "trips_clean", ["1 row = 1 cleaned trip", fmt(rep.counts.clean_rows) + " rows", gb(D.sizes.silver) + ", partitioned by service, month"], false],
   ["GOLD · Parquet", "zone_hour_demand\nfeatures_zone_hour", ["1 row = service × zone × hour", fmt(rep.counts.zone_hour_rows) + " rows", gb(D.sizes.gold) + " (≈50× smaller than raw)"], false],
   ["SERVING · MongoDB", "zones · zone_daily\nforecasts", ["compact summaries + predictions", "Atlas Search on zone names", "read-only MCP for Claude"], true],
@@ -168,9 +168,9 @@ layers.forEach(([tag, name, lines, planned], i) => {
     line: { color: C.accent4, width: 2, endArrowType: "triangle" }, objectName: "flow arrow" });
 });
 card(s, 0.6, 5.55, 5.85, 1.25, "dim_zone  ·  key LocationID",
-  "263 valid NYC zones with borough and name (264/265 = Unknown / Outside NYC are excluded).");
+  "263 NYC zones (264/265 excluded). Built in-job from the TLC lookup CSV; not yet saved as its own table.");
 card(s, 6.9, 5.55, 5.85, 1.25, "Hour spine  ·  key pickup_hour",
-  "Every hour of 2024 (8,784). Cross-joined with zones so no zone-hour is ever missing.");
+  "All 8,784 hours of 2024, cross-joined with zones. Built in-job; not saved as its own table.");
 s.addNotes("Raw is immutable. Silver is trip grain for quality work. Gold is the modelling grain: one row per service, zone and hour. Serving is planned: MongoDB holds only compact summaries and forecasts, not trips.");
 
 // ================= 4. Grain / key table =================
@@ -181,7 +181,7 @@ const row = (cells, planned) => cells.map((t, i) => ({ text: t, options: { fontS
 s.addTable([
   [hdr("Table"), hdr("Grain (one row =)"), hdr("Key"), hdr("What it answers")],
   row(["trips_clean", "one cleaned trip", "none natural; partitioned by service, src_month", "data quality, trip-level stats, re-aggregation"]),
-  row(["dim_zone", "one taxi zone", "LocationID (1–263)", "zone / borough names; Atlas Search lookup"]),
+  row(["dim_zone", "one taxi zone (built in-job, not persisted yet)", "LocationID (1–263)", "zone / borough names; Atlas Search lookup"]),
   row(["zone_hour_demand", "service × zone × hour, zero-filled", "(service, pu_zone, pickup_hour)", "how many pickups? — the forecast target"]),
   row(["features_zone_hour", "same as above", "same as above", "lag_1h, lag_24h, lag_168h, roll_mean_24h → model inputs"]),
   row(["forecasts (next)", "zone × target hour × model", "(pu_zone, target_hour, model_version)", "predicted vs actual; hotspot flags"], true),
@@ -200,7 +200,7 @@ card(s, 0.6, 1.55, 5.9, 2.45, "Zero-filled grid",
            `Check: 2 services × 263 zones × 8,784 h = ${fmt(g)} rows = gold row count.`]));
 card(s, 6.85, 1.55, 5.9, 2.45, "Shuffle key = (service, zone, hour)",
   bullets([`Spark aggregates map-side first (the combiner), so partial counts cross the shuffle — not ${(rep.counts.clean_rows / 1e6).toFixed(0)}M trips.`,
-           `Result checked identical with and without a combiner.`]));
+           `Checked identical with and without a combiner (local test, Jan 2024 yellow).`]));
 card(s, 0.6, 4.3, 5.9, 2.45, "Time handled deliberately",
   bullets([`TLC timestamps are NYC wall-clock; Spark session runs in UTC.`,
            `No DST gaps or duplicated hours in the hour spine.`,

@@ -1,0 +1,11 @@
+service,borough,rain_vs_dry_pct,rain_zone_hours
+fhvhv,Manhattan,10.2,119715
+fhvhv,Brooklyn,6.8,105835
+fhvhv,Queens,4.7,119715
+fhvhv,Bronx,3.1,74605
+fhvhv,Staten Island,1.8,34700
+yellow,Manhattan,1.9,119715
+yellow,Brooklyn,0.7,99857
+yellow,Queens,-0.9,119715
+yellow,Bronx,-12.5,40076
+yellow,EWR,-18.0,778
