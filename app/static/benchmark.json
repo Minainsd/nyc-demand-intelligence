@@ -23,7 +23,7 @@
   {
    "data": "2023-2025 (844M trips)",
    "single_node": "\u2013",
-   "cluster_3w": "1,179 s"
+   "cluster_3w": "1,177 s"
   }
  ],
  "note": "single node = 1 x n2-standard-4 (4 vCPU, 16 GB); cluster = 1 master + 3 x n2-standard-4. Default Dataproc 2.2 settings.",
