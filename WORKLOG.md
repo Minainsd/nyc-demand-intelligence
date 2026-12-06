@@ -597,3 +597,32 @@
   - duckdb/matplotlib/nbconvert/ipykernel in the requirements, plus the steps to pull the gold table and run the notebook;
   - data sources and licenses (TLC public data, Open-Meteo CC BY 4.0 + ERA5, aggregates only in Atlas).
 - **Recording script:** rewritten as 19 segments, about 10:45, adding 3 EDA segments; shortened architecture/layers/big data/validation/demo/repo.
+
+## 35. Final deck redesigned: 19 → 11 slides ✅
+- **Goal:** a 10-minute talk with a cleaner look. The 19-slide version is still in git (commit 685d26d).
+- **Structure:**
+  1. title
+  2. problem
+  3. data sources
+  4. EDA: raw data quality
+  5. EDA → design
+  6. architecture
+  7. scale & correctness
+  8. model
+  9. results (hour-of-day gains + hotspots + weather/holidays)
+  10. market queries (q1, q7)
+  11. conclusions (with the dashboard / repo links)
+- **Design changes:**
+  - Removed the rounded cards and the numbered circle badges.
+  - Each slide now has: a small kicker above the title, a title that states the slide's message, and thin rules with small uppercase labels marking each block.
+  - Dark navy title and conclusion slides, white content slides; blue = HVFHV, orange = yellow, kept consistent across the deck.
+  - Architecture diagram redrawn with square boxes and no crossing arrows, plus a "Why each tool" row.
+  - Benchmark and check tables use bottom hairlines only.
+- **Figures:**
+  - EDA figures in `slides/assets/` have their embedded titles cropped off (the slide title does that job): eda2, eda7.
+  - All other charts are native PowerPoint charts, with numbers read from the JSON/CSV outputs.
+- **Speaker notes on every slide.** `slides/final_recording_script.md` rewritten:
+  - slides 7:55 + demo/repo 1:30 = 9:25;
+  - 817 spoken words before the demo, about 100 words a minute.
+- **Checks:** validate.py passed; rendered with LibreOffice and checked page by page. Fixed the duplicated numbering on slide 2, arrows crossing on slide 6, titles wrapping on slides 7 and 10, and the recall format "11–18%".
+- **README:** repo layout gained a `slides/` row.

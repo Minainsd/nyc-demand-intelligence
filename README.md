@@ -124,6 +124,7 @@ where the footers have none), 3 sample months, and the 3-year gold table. Figure
 | `scripts/deploy_cloudrun.sh` | build and deploy the dashboard (secret via Secret Manager) |
 | `scripts/check_schemas.py`, `scripts/investigate_yellow_2025.py`, `scripts/local_checks.py` | data checks |
 | `notebooks/eda_duckdb.ipynb`, `figures/` | EDA with DuckDB (nulls, schema drift, outliers, zone-hour distribution) and its figures |
+| `slides/` | final deck (`Final_NYC_Demand_ZifeiQu.pptx`, 11 slides), its generator `build_final_deck.js`, recording script |
 | `tests/` | hand-checked fixtures: pipeline rules, cross-year lags, holidays, weather, hotspot rule |
 | `app/` | Streamlit dashboard + Dockerfile |
 | `FINDINGS.md`, `WORKLOG.md`, `PLAN.md` | conclusions, step-by-step log of every run, plan |
