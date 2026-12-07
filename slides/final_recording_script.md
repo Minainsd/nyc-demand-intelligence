@@ -51,6 +51,7 @@ Before building anything, I profiled the raw data with **DuckDB** on my laptop. 
 - Its row count matches Spark **exactly**.
 - The columns the pipeline uses have **no nulls**. Passenger count gets worse every year, so I model trip counts, not passengers.
 - The schema drifts between months, so every file is cast to one schema.
+- Outliers are rare but extreme, almost all in yellow: a **312,722-mile** trip, a **$325,478** fare, negative durations. Each gets a reject rule, and every reject is counted.
 - A new 2025 vendor writes the dropoff time equal to the pickup time on **every** trip.
 
 ### 5. EDA → design (0:45)
@@ -82,7 +83,7 @@ Gradient-boosted trees in Spark MLlib, using only past information. Trained on 2
 - **Holidays** are where simple rules break; the model stays stable.
 
 ### 10. Market queries (0:35)
-After the January 2025 congestion toll, Uber/Lyft pickups fell about **4 percent** in Manhattan's core and grew **4 percent** elsewhere. Yellow taxis are regaining share, from **26 to 32 percent** of Manhattan pickups. These are associations, not causal estimates.
+After the January 2025 congestion toll, Uber/Lyft pickups fell about **4 percent** in Manhattan's core and grew **4 percent** elsewhere. Yellow taxis are regaining share, from **26 to 32 percent** of Manhattan pickups. The excerpt is query 6: a self-join that compares each holiday with the same weekday one and two weeks around it. All seven queries run on the gold table in **under 20 seconds** each. These are associations, not causal estimates.
 
 ### 11. Conclusions (0:40)
 - Next-hour pickups: **yes**, clearly better than simple rules on an unseen year.

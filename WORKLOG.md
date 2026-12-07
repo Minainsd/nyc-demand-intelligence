@@ -626,3 +626,10 @@
   - 817 spoken words before the demo, about 100 words a minute.
 - **Checks:** validate.py passed; rendered with LibreOffice and checked page by page. Fixed the duplicated numbering on slide 2, arrows crossing on slide 6, titles wrapping on slides 7 and 10, and the recall format "11–18%".
 - **README:** repo layout gained a `slides/` row.
+
+## 36. Rubric gaps closed on slides 4 and 10 (2026-12-07) ✅
+- A requirements check against the final brief found two items that were only spoken, not shown:
+  - EDA "outliers": slide 4 now has a fifth stat, 312,722 mi (longest trip; also a $325,478 fare and negative durations, each with a reject rule). Numbers from `notebooks/eda_duckdb.ipynb`.
+  - Queries "complex": slide 10 now shows a 7-line excerpt of `queries/q6_holiday_effect.sql` (self-join with `datediff IN (-14, -7, 7, 14)`), and the source line says all 7 queries run on the gold table in < 20 s each (Dataproc job b59337fc, `data/out/dataproc/queries.log`: 3.5–17.4 s).
+- Speaker notes and `slides/final_recording_script.md` updated to match. validate.py passed; slides 4 and 10 render-checked (the "4 schema changes" stat wrapped, so it became "4 changes").
+- Detailed ~10-minute script with demo steps written to a Word file on the Desktop (not in the repo).

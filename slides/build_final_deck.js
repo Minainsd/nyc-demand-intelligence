@@ -202,15 +202,17 @@ s = content("EDA", "03  EXPLORATORY ANALYSIS", "The raw data is complete where w
 s.addImage({ path: ASSET("eda2_missing_values_notitle.png"), x: L, y: 1.7, w: W, h: W * 689 / 2568,
   altText: "Share of 2023-2025 rows that are null: five yellow columns at 13.3%, HVFHV originating_base_num 26.9% and on_scene_datetime 19.0%" });
 // numbers from the EDA notebook's printed outputs
-[[fmt(RUN.counts.raw_rows), "rows. DuckDB's count from the file footers matches Spark's exactly"],
- ["0 nulls", "in the six columns the pipeline uses. Yellow passenger_count goes from 2% to 28% missing by 2025"],
- ["4 schema changes", "between monthly files: integer widths, airport_fee spelling, a new 2025 fee column"],
- ["100%", "of trips from Helix, a new 2025 vendor, have dropoff time = pickup time"]].forEach(([big, cap], i) => {
-  const x = L + i * 3.03;
-  stat(s, x, 4.95, 2.8, big, cap, { size: 22, capSize: 12.5, capH: 0.9 });
+// shape, missing values, outliers, schema drift, the surprise
+[[fmt(RUN.counts.raw_rows), "rows; DuckDB's footer count matches Spark's exactly"],
+ ["0 nulls", "in the six columns the pipeline uses; passenger_count 2% → 28% missing"],
+ ["312,722 mi", "longest trip; also a $325,478 fare and negative durations. Each has a reject rule"],
+ ["4 changes", "to the schema between files: integer widths, airport_fee spelling, a new 2025 fee"],
+ ["100%", "of Helix trips (new 2025 vendor) have dropoff time = pickup time"]].forEach(([big, cap], i) => {
+  const x = L + i * 2.42;
+  stat(s, x, 4.95, 2.22, big, cap, { size: 21, capSize: 12, capH: 0.95 });
 });
 source(s, "Local DuckDB on all 72 raw files (footer statistics plus column scans) and 3 sample months  ·  notebooks/eda_duckdb.ipynb");
-s.addNotes("Before building anything, I profiled the raw data with DuckDB on my laptop. DuckDB reads Parquet footers over HTTPS, so all 72 files could be checked without downloading them. Its row count matches Spark exactly. The columns the pipeline uses have no nulls; the nulls are in columns I don't use, and passenger count gets worse every year, so I model trip counts, not passengers. The schema also drifts between months, so every file is cast to one schema. And a new 2025 vendor writes the dropoff time equal to the pickup time on every trip.");
+s.addNotes("Before building anything, I profiled the raw data with DuckDB on my laptop. DuckDB reads Parquet footers over HTTPS, so all 72 files could be checked without downloading them. Its row count matches Spark exactly. The columns the pipeline uses have no nulls; the nulls are in columns I don't use, and passenger count gets worse every year, so I model trip counts, not passengers. Outliers are rare but extreme, almost all in yellow: a 312,722-mile trip, a $325,478 fare, negative durations. Each gets an explicit reject rule, and every reject is counted. The schema also drifts between months, so every file is cast to one schema. And a new 2025 vendor writes the dropoff time equal to the pickup time on every trip.");
 
 // ============ 5. EDA -> design ============
 s = content("EDA", "03  EXPLORATORY ANALYSIS", "Demand is sparse, concentrated and weekly, and the design follows");
@@ -354,10 +356,23 @@ s.addNotes(`The model helps most at turning points: overnight and in the early-m
 s = content("Results", "08  WHAT THE QUERIES SHOW", "After the toll, ride-hail shifted out of Manhattan's core");
 s.addChart(pres.charts.BAR, [{ name: "2025 vs 2024", labels: Q1.map((r) => (r.service === "fhvhv" ? "HVFHV" : "Yellow") + ", " + r.area),
   values: Q1.map((r) => r.yoy_change_pct) }], {
-  x: L - 0.1, y: 1.7, w: 6.3, h: 4.6, barDir: "bar", ...chartText, chartColors: [HX.navy], showLegend: false,
+  x: L - 0.1, y: 1.6, w: 6.3, h: 3.05, barDir: "bar", ...chartText, chartColors: [HX.navy], showLegend: false,
   showTitle: true, title: "Pickups, 2025 vs 2024 (Jan 5 – Dec 31), % change", showValue: true, dataLabelPosition: "outEnd",
   dataLabelFormatCode: '+0.0"%";-0.0"%"', dataLabelFontSize: 12, valAxisHidden: true, valGridLine: { style: "none" },
   barGapWidthPct: 50, catAxisLabelPos: "low", valAxisMinVal: -12, valAxisMaxVal: 62, catAxisLabelFontSize: 13 });
+// excerpt of queries/q6_holiday_effect.sql (the self-join step), so the query work is visible on a slide
+label(s, L, 4.82, 6.1, "Query excerpt  ·  q6 holidays: self-join on ±1–2 weeks");
+const SQL = ["SELECT x.service, x.date, x.holiday_name, x.pickups,",
+  "       AVG(y.pickups) AS normal_same_weekday",
+  "FROM daily x JOIN daily y",
+  "  ON x.service = y.service AND y.holiday_name IS NULL",
+  " AND datediff(y.date, x.date) IN (-14, -7, 7, 14)",
+  "WHERE x.holiday_name IS NOT NULL",
+  "GROUP BY x.service, x.date, x.holiday_name, x.pickups"];
+s.addShape(pres.shapes.RECTANGLE, { x: L, y: 5.15, w: 6.1, h: 1.4, fill: { color: HX.lt }, line: { color: HX.lt, width: 0 },
+  objectName: "code background" });
+T_(s, SQL.map((t, i) => ({ text: t, options: { breakLine: i < SQL.length - 1 } })),
+  { x: L + 0.15, y: 5.22, w: 5.85, h: 1.3, fontFace: "Courier New", fontSize: 10.5, color: HX.ink, objectName: "q6 SQL excerpt" });
 const man = Q7.filter((r) => r.borough === "Manhattan");
 s.addChart(pres.charts.LINE, [{ name: "Yellow share", labels: man.map((r) => String(r.year)), values: man.map((r) => r.yellow_share_pct) }], {
   x: 7.1, y: 1.7, w: 5.6, h: 2.95, ...chartText, chartColors: [HX.orange], lineSize: 2.5, lineDataSymbol: "circle",
@@ -368,8 +383,8 @@ const q1 = (k, a) => Q1.find((r) => r.service === k && r.area === a).yoy_change_
 T_(s, [{ text: `Ride-hail fell ${Math.abs(q1("fhvhv", "Manhattan core")).toFixed(1)}% in Manhattan's core and grew ${q1("fhvhv", "rest of NYC").toFixed(1)}% elsewhere.`, options: { breakLine: true } },
        { text: `Yellow grew in both areas; its Manhattan share rose from ${man[0].yellow_share_pct.toFixed(0)}% to ${man[2].yellow_share_pct.toFixed(0)}%.` }],
   { x: 7.2, y: 4.85, w: 5.43, h: 1.2, fontSize: 14, paraSpaceAfter: 8 });
-source(s, "Spark SQL queries q1 and q7 (7 in total, in queries/). Associations, not causal estimates. “Manhattan core” = TLC Yellow Zone, a proxy for the tolled area.");
-s.addNotes("Two findings from the SQL queries. After the January 2025 congestion toll, Uber/Lyft pickups fell about 4 percent in Manhattan's core and grew 4 percent elsewhere. Yellow taxis grew in both areas and are regaining share, from 26 to 32 percent of Manhattan pickups. These are associations, not causal estimates.");
+source(s, "Charts: Spark SQL q1, q7. All 7 queries (queries/) run on the 13.8M-row gold table, each < 20 s on the cluster. Associations, not causal. “Manhattan core” = TLC Yellow Zone.");
+s.addNotes("Two findings from the SQL queries. After the January 2025 congestion toll, Uber/Lyft pickups fell about 4 percent in Manhattan's core and grew 4 percent elsewhere. Yellow taxis grew in both areas and are regaining share, from 26 to 32 percent of Manhattan pickups. The queries are Spark SQL on the gold table: joins to the weather, holiday and zone tables, self-joins like this holiday query, and window functions. Each runs in under 20 seconds on the cluster, because it reads the 13.8-million-row gold table, not raw trips. These are associations, not causal estimates.");
 
 // ============ 11. Conclusions ============
 pres.addSection({ title: "Conclusions" });
